@@ -31,12 +31,12 @@ run_row() { # id paths mode [env assignments...]
   local id=$1 paths=$2 mode=$3; shift 3
   local S=$EV/states/$id
   mkdir -p "$S/home/.cache" "$S/home/.local/share" "$S/home/.config" "$S/xdg"
-  local ENV="HOME=$S/home OPENCLAW_STATE_DIR=$S NODE_COMPILE_CACHE=$S/ncache XDG_DATA_HOME=$S/xdg"
+  local ENV="HOME=$S/home OPENCLAW_STATE_DIR=$S NODE_COMPILE_CACHE=$S/ncache XDG_DATA_HOME=$S/xdg OPENCLAW_CONFIG_PATH=$EV/openclaw.json"
   local CMD
   if [ "$mode" = exec ]; then
     CMD="agent exec --config $EV/openclaw.json --message-file $EV/TASK.md --timeout 240 --json"
   else
-    CMD="agent --local --agent main --config $EV/openclaw.json --message-file $EV/TASK.md --thinking off --timeout 240 --json"
+    CMD="agent --local --agent main --message-file $EV/TASK.md --thinking off --timeout 240 --json"
   fi
   local rc=99
   ( cd "$OC" && "$LLWRAP" "$paths" -- env $ENV "$@" "$NODE" --import ./scripts/tsx.mjs openclaw.mjs $CMD \
