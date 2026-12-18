@@ -1070,6 +1070,14 @@ export function createAuthProfileStoreRuntime(
         if (scopedSharedStore) {
           return requestedCredential ?? scopedSharedStore.profiles[params.profileId];
         }
+        if (!reads.sharedOwnerPrepared) {
+          // An inherited-owner scope (agent-dir mode) makes the agent store the
+          // credential authority: the scoped shared store above already covers
+          // state-db ownership, and the legacy-main shared store is intentionally
+          // outside this scope. A missing profile is therefore a scope-local
+          // "not found", not a shared-store read (openclaw#226056).
+          return requestedCredential;
+        }
         if (
           requestedCredential ||
           !reads.effectiveAgentDir ||

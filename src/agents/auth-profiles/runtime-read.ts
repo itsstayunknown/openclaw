@@ -591,6 +591,7 @@ export function createAuthProfileStoreRuntimeReader({
             return await (consume
               ? consume({
                   effectiveAgentDir,
+                  sharedOwnerPrepared: needsSharedStore,
                   env,
                   options: capturedOptions,
                   sharedPath,

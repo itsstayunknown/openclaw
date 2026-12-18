@@ -30,6 +30,13 @@ export type AuthProfileReadOwner = {
 
 export type PreparedAuthProfileStoreReads = {
   effectiveAgentDir: string | undefined;
+  /**
+   * True when this read scope captured a shared-store owner (i.e. sharedPath()
+   * resolves within it). False for inherited-owner (agent-dir) scopes, where
+   * the agent store plus any scoped shared store are the only credential
+   * authorities.
+   */
+  sharedOwnerPrepared: boolean;
   env: NodeJS.ProcessEnv;
   options: LoadAuthProfileStoreOptions;
   runInCapturedScope: <T>(operation: () => T) => T;
